@@ -1,0 +1,82 @@
+openapi: 3.1.0
+info:
+  title: PDF Anti-Copy Watermark, Digital Signer & Leak Tracer API
+  version: 1.0.0
+  description: >-
+    Lock any PDF with invisible 64-bit forensic micro-dots, optional vector QR,
+    optional invisible AI canary text, and ISO 32000-1 PKCS#7 digital signature ($0.03/PDF).
+    Verify digital PDFs, scanned PDFs, and leaked PNG/JPEG screenshots/photos for FREE.
+servers:
+  - url: https://api.apify.com/v2
+paths:
+  /acts/shincr~pdf-anticopy-signer/run-sync-get-dataset-items:
+    post:
+      operationId: protectOrVerifyPdf
+      summary: Protect a PDF or verify a PDF / leaked screenshot / photo
+      parameters:
+        - name: memory
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 256
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mode:
+                  type: string
+                  enum: [protect, verify]
+                  default: protect
+                pdf_url:
+                  type: string
+                  description: Public HTTP/HTTPS URL of a PDF file.
+                pdf_base64:
+                  type: string
+                  description: Base64-encoded PDF bytes.
+                image_url:
+                  type: string
+                  description: In verify mode, public PNG/JPEG URL of a leaked screenshot or phone photo.
+                image_base64:
+                  type: string
+                  description: In verify mode, Base64-encoded PNG/JPEG image.
+                doc_id:
+                  type: string
+                  example: EXAM-2026-SEAT042
+                revision:
+                  type: integer
+                  default: 1
+                dot_opacity:
+                  type: number
+                  default: 0.025
+                  minimum: 0.015
+                  maximum: 0.15
+                ai_canary_text:
+                  type: string
+                  maxLength: 300
+                qr_url:
+                  type: string
+                  maxLength: 213
+                sign_pdf:
+                  type: boolean
+                  default: true
+                signer_name:
+                  type: string
+                expected_cert_fingerprint:
+                  type: string
+                return_base64:
+                  type: boolean
+                  default: false
+      responses:
+        "201":
+          description: Operation completed; returns dataset item array with watermark_id, signature_valid, trusted_signer, and protected pdf_url/pdf_base64.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []

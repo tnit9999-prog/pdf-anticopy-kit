@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "pdf-anticopy-signer": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server",
+        "--actors",
+        "shincr/pdf-anticopy-signer"
+      ],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
